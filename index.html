@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        /* Basic Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        h1 { color: #333; }
+
+        /* Input and Button Container */
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        input {
+            padding: 12px;
+            width: 250px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus { border-color: #007bff; }
+
+        button {
+            padding: 12px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        button:hover { background-color: #0056b3; }
+
+        /* Output Styling */
+        #emojiOutput {
+            margin-top: 25px;
+            font-size: 3rem; /* Emojis bade dikhne ke liye */
+            min-height: 60px;
+            transition: transform 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <h1>Emoji Recommender</h1>
+    <input type="text" id="textInput" placeholder="Type your text here...."><br>
+     <button onclick="recommendEmoji()">Recommend</button>
+
+     <div class="emojis" id="emojiOutput"></div>
+     <script>
+         const emojiDict = {
+            "happy": "😊",
+            "love": "❤️",
+            "sad": "😢",
+            "angry": "😡",
+            "surprised": "😲",
+            "laugh": "😂",
+            "food": "🍔",
+            "party": "🎉",
+            "sleep": "😴",
+            "birthday": "🎂",
+            "coffee": "☕",
+            "music": "🎵"
+        };
+        function recommendEmoji(){
+            const text = document.getElementById('textInput').value.toLowerCase();
+            let recommended = []
+            for(let key in emojiDict){
+                if(text.includes(key)){ // ye ki mere object me h ya na method =  text.includes(key)
+                    recommended.push(emojiDict[key])
+                }
+            }
+            if(recommended.length === 0){
+                recommended = ["🤔", "😎", "✨"];
+            }
+            document.getElementById("emojiOutput").innerText=recommended.join(' ')
+        }
+     </script>
+</body>
+</html>
